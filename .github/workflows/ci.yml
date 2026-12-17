@@ -182,3 +182,35 @@ jobs:
       - name: Build example for iOS
         run: |
           yarn turbo run build:ios --cache-dir="${{ env.TURBO_CACHE_DIR }}"
+
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, test, test-native, build-library, build-android, build-ios]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Publish to npm and create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if git ls-remote --exit-code --tags origin "v$VERSION" > /dev/null; then
+            echo "v$VERSION is already released"
+            exit 0
+          fi
+          npm view "react-native-nitro-argon2@$VERSION" version > /dev/null 2>&1 \
+            || npm publish --provenance --access public
+          # Release notes come from the matching section of CHANGELOG.md.
+          awk -v version="[$VERSION]" '/^## /{found = index($0, version) > 0; next} /^\[.+\]: /{found = 0} found' CHANGELOG.md > notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --notes-file notes.md
