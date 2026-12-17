@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["nitroargon2"],
+  "ios": {
+    "iosModuleName": "NitroArgon2"
+  },
+  "android": {
+    "androidNamespace": ["nitroargon2"],
+    "androidCxxLibName": "NitroArgon2"
+  },
+  "autolinking": {
+    "Argon2": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridArgon2"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}
