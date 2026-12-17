@@ -1,0 +1,3 @@
+Vendored from https://github.com/P-H-C/phc-winner-argon2 tag 20190702 (commit 62358ba).
+Only the portable reference implementation (ref.c) is included; no SIMD code.
+License: CC0 1.0 or Apache 2.0 (see LICENSE).

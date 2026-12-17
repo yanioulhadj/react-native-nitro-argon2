@@ -46,6 +46,16 @@ jobs:
       - name: Run unit tests
         run: yarn test --maxWorkers=2 --coverage
 
+  test-native:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run native core tests
+        run: ./test/run-native-tests.sh
+
   build-library:
     runs-on: ubuntu-latest
 
